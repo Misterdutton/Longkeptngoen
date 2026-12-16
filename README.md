@@ -1,4 +1,4 @@
-# Longketngoen
+# Longkeptngoen
 
 แอปวางแผนปลดหนี้ เก็บเงินสำรอง และลงทุนระยะ 20 ปี ใช้งานได้ที่ https://misterdutton.github.io/Longkeptngoen/
 
