@@ -1,5 +1,5 @@
 // ทำให้แอปเปิดได้แม้ไม่มีอินเทอร์เน็ต: ใช้ไฟล์ใหม่จากเน็ตก่อนเสมอ ถ้าไม่มีเน็ตใช้ไฟล์ที่เก็บไว้
-const CACHE = 'wealth-v6', FILES = ['./', './index.html', './manifest.webmanifest', './icon.png'];
+const CACHE = 'wealth-v7', FILES = ['./', './index.html', './manifest.webmanifest', './icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('wealth-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
