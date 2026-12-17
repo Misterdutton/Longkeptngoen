@@ -50,7 +50,8 @@ main{max-width:920px;margin:auto;padding:16px}
 .nav{position:fixed;inset:auto 0 0;z-index:20;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .nav>div{display:grid;grid-template-columns:repeat(5,1fr);max-width:920px;margin:auto}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;font-size:12px;color:var(--ink3)}
-.nav button[aria-current]{color:var(--teal-d);font-weight:600;box-shadow:inset 0 3px var(--teal)}
+.nav button svg{box-sizing:content-box;padding:3px 14px;border-radius:14px}
+.nav button[aria-current]{color:var(--teal-d);font-weight:600}.nav button[aria-current] svg{background:var(--teal-l)}
 
 /* ---------- ปุ่มและช่องกรอก ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:9px;font-size:14px;font-weight:600;background:#e8edf2;color:var(--ink);text-align:center}
@@ -71,9 +72,6 @@ input[type=number].in{font-family:var(--head);font-variant-numeric:tabular-nums;
 input[type=range]{width:100%;height:28px;accent-color:var(--teal);display:block;margin-top:4px}
 
 /* ---------- แถบเส้นทาง 20 ปี ---------- */
-.hero{background:var(--ink);color:#fff;border-radius:14px;padding:18px 16px}
-.hero h2{font-size:clamp(21px,5.6vw,28px);text-wrap:balance}
-.hero .sub{color:#b6c2d1;margin-top:6px}
 .route{position:relative;margin:34px 0 4px}
 .route .bar{display:flex;gap:2px;height:30px}
 .route .bar i{display:block;border-radius:3px;min-width:3px}
@@ -119,7 +117,7 @@ tr.hl td{background:var(--teal-l);font-weight:600}
 .list .g{flex:1;min-width:0;overflow-wrap:anywhere}
 .check{display:flex;gap:12px;flex:1;min-width:0;cursor:pointer}
 .check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:1px}
-.check input:checked+span b{color:var(--ink3);text-decoration:line-through}
+.check input:checked+span b{color:var(--ink3)}
 .check b{font-weight:600}.check span{min-width:0;overflow-wrap:anywhere}
 .meter{height:9px;border-radius:5px;background:#e3e9ef;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--teal);border-radius:5px}
@@ -146,6 +144,45 @@ dialog>*+*{margin-top:12px}
 dialog .btn{width:100%}
 .toast{position:fixed;z-index:30;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;font-size:14.5px;display:flex;align-items:center;gap:12px}
 .toast button{color:#5eead4;font-weight:600;min-height:32px;white-space:nowrap}
+/* ---------- หน้าเดือนนี้ และหัวหน้าจอสีเข้ม ---------- */
+.lead{background:var(--ink);color:#fff;margin:-16px -16px 0;padding:8px 20px 20px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.lead h2{font-size:clamp(24px,7vw,30px);text-wrap:balance}
+.lead .big{font:600 17px/1.5 var(--head)}
+.lead .sub{color:#b6c2d1}
+.lead .route{margin:26px 0 0}
+.split{display:flex;gap:2px;height:26px;margin-top:8px}.split i{display:block;border-radius:3px;min-width:4px}
+.lead .btn{background:#1e293b;color:#e2e8f0;justify-self:start}
+.mnav{flex:1;display:flex;align-items:center;gap:2px;margin-left:-10px}
+.mnav .btn{background:none}.top .btn.icon{min-width:42px}
+.ym{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid #b9c4d0;border-radius:9px;font-weight:600;font-size:15px;background:#fff;color:var(--ink);white-space:nowrap;cursor:pointer}
+.ym svg.i{width:16px;height:16px;transform:rotate(-90deg);color:var(--ink3)}
+.ym input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ym:focus-within{outline:3px solid #5eead4;outline-offset:2px}
+.mnav .ym{border:0;background:none;color:#fff;padding:6px 4px;font-size:16px}.mnav .ym svg{display:none}
+.rawmonth .ym>span,.rawmonth .ym svg{display:none}.rawmonth .ym input{position:static;opacity:1;width:9em;height:auto;background:#fff;color:var(--ink);border:0}
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;border-radius:12px;padding:4px 14px;background:var(--amber-l);color:var(--amber-d);font-size:14.5px}
+.strip button{min-height:40px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.todo .check{align-items:flex-start}
+.todo li{align-items:flex-start;padding:12px 0}
+.todo .g{display:block}
+.todo .amt{display:flex;align-items:center;gap:8px;font-size:17px;white-space:nowrap}
+.todo .amt i{width:6px;height:22px;border-radius:3px}
+.todo li:has(input:checked) .num{color:var(--ink3)}
+.check input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:1.5px solid var(--ink3);border-radius:8px;background:#fff;cursor:pointer}
+.check input:checked{border-color:var(--teal-d);background:var(--teal-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/22px no-repeat}
+.duo{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.goto{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.goto>span{flex:1;min-width:0}.goto b{display:block;font:600 18px/1.4 var(--head)}.panel.goto>*+*{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two dd{margin:0;font:600 22px/1.4 var(--head);font-variant-numeric:tabular-nums}.two dt{font-size:14px;color:var(--ink2)}
+.ph{border-radius:12px;padding:0 12px}.ph[open]{background:var(--soft)}
+.ph summary{display:flex;align-items:center;gap:12px;min-height:46px;color:var(--ink);font-size:16px;list-style:none}
+.ph summary::-webkit-details-marker{display:none}
+.ph summary i{width:6px;height:22px;border-radius:3px;flex:none}.ph summary b{flex:1;font-weight:600}.ph summary span{font-size:14px;font-weight:400;color:var(--ink3);white-space:nowrap}
+.ph>div{padding:0 0 12px 18px}.ph .here{color:var(--teal-d);font-weight:600}
+.sf{display:flex;align-items:center;gap:12px}.sf span{flex:1;min-width:0;overflow-wrap:anywhere}.sf b{display:block;font-weight:600}.sf small{font-size:14px;color:var(--ink3)}.sf .in{width:140px;flex:none;font-weight:600;font-size:17px}
+#sn-form{display:grid;gap:14px}
+@media(max-width:600px){#dlg-snap{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:920px){.lead{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}}
 @media(min-width:760px){.form{grid-template-columns:1fr 1.3fr 1.6fr 1fr auto}.form .wide{grid-column:auto}.chart{height:300px}}
 @media(prefers-reduced-motion:no-preference){.meter i{transition:width .25s}}
 </style>
@@ -165,60 +202,62 @@ dialog .btn{width:100%}
 </svg>
 
 <header class="top"><div>
-  <h1>Longkeptngoen</h1>
-  <button class="btn" data-act="backup"><svg class="i"><use href="#i-db"/></svg>สำรอง/กู้คืน</button>
+  <h1 id="brand">Longkeptngoen</h1>
+  <div class="mnav" id="mnav" hidden><button class="btn icon" data-act="ckStep" data-v="-1" aria-label="เดือนก่อน"><svg class="i"><use href="#i-l"/></svg></button><label class="ym"><span data-ym="ck-pick"></span><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><input type="month" id="ck-pick" aria-label="เลือกเดือน"></label><button class="btn icon" data-act="ckStep" data-v="1" aria-label="เดือนถัดไป"><svg class="i"><use href="#i-r"/></svg></button></div>
+  <button class="btn icon" data-act="backup" aria-label="สำรองและกู้คืนข้อมูล"><svg class="i"><use href="#i-db"/></svg></button>
 </div></header>
 
 <main>
-<!-- ==================== 1. แผน 20 ปี ==================== -->
-<section class="tab on" id="tab-plan">
-  <div class="hero">
-    <h2 id="pl-head"></h2>
-    <p class="sub" id="pl-sub"></p>
+<!-- ==================== 1. เดือนนี้ ==================== -->
+<section class="tab on" id="tab-month">
+  <div class="lead">
+    <div><h2 id="mo-head"></h2><p class="sub" id="mo-sub"></p></div>
+    <div id="mo-split"></div>
+    <button class="btn" id="mo-now" data-act="ckNow" hidden>กลับมาเดือนนี้</button>
+  </div>
+  <div class="strip" id="nw-demo" hidden><span>ตอนนี้เป็นตัวเลขตัวอย่าง</span><button data-act="calc" data-v="mine">ใส่ตัวเลขจริง</button></div>
+  <div class="strip" id="nw-late" hidden><span id="nw-late-t"></span><button data-act="snap" data-v="prev">ใส่ยอด</button></div>
+  <div id="nw-notes" class="tab on"></div>
+  <div class="panel">
+    <div class="row"><h2 id="mo-list-h"></h2><button class="btn quiet" data-act="tab" data-v="check">ดูทั้งปี</button></div>
+    <ul class="list todo" id="ck-list"></ul>
+    <details><summary>เพิ่มหรือจัดการรายการ</summary>
+      <form id="ck-form" class="row" style="flex-wrap:nowrap;margin:8px 0"><input class="in" id="ck-new" maxlength="120" required placeholder="เพิ่มรายการของเดือนนี้" aria-label="รายการใหม่"><button class="btn main">เพิ่ม</button></form>
+      <div class="btns"><button class="btn" data-act="ckAll">ติ๊กครบทั้งเดือน</button><button class="btn" data-act="ckClear">ล้างติ๊ก</button></div></details>
+  </div>
+  <div id="sn-status"></div>
+  <div class="duo" id="mo-more">
+    <div class="panel" id="mo-goal"></div>
+    <button class="panel goto" data-act="tab" data-v="plan"><span><b id="mo-free"></b><span class="sub" id="mo-free-s"></span></span><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button>
+  </div>
+</section>
+
+<!-- ==================== 2. แผน 20 ปี ==================== -->
+<section class="tab" id="tab-plan">
+  <div class="lead">
+    <div><h2 id="pl-head"></h2><p class="big" id="pl-port"></p><p class="sub" id="pl-sub"></p></div>
     <div class="route" id="pl-route"></div>
-    <dl class="stats" id="pl-stats"></dl>
+  </div>
+  <div class="panel"><h2>ช่วงของแผน</h2><div id="pl-phases"></div></div>
+  <div class="panel">
+    <div class="row"><h2>พอใช้หลังปีที่ 20 ไหม</h2><button class="btn quiet" data-act="calc" data-v="mine">แก้เป้าหมาย</button></div>
+    <dl class="two" id="go-two"></dl>
+    <p id="go-say"></p><p class="note" id="go-note"></p>
   </div>
   <div class="panel">
-    <div class="note" id="nw-demo" hidden>ตอนนี้เป็นตัวเลขตัวอย่าง ใส่รายได้และหนี้จริงก่อน ผลลัพธ์จึงจะเป็นแผนของคุณ<div class="btns"><button class="btn main" data-act="calc" data-v="mine">ใส่ตัวเลขของฉัน</button></div></div>
-    <h2 id="nw-title"></h2>
-    <ul class="list" id="nw-list"></ul>
-    <div id="nw-notes"></div>
-  </div>
-
-  <div class="panel">
-    <div class="row"><h2>ยอดจริงเทียบกับแผน</h2><input type="month" class="in" style="width:auto" id="sn-month" aria-label="เดือนของยอดจริง"></div>
-    <div id="sn-status"></div>
-    <form id="sn-form" class="three">
-      <div id="sn-debts" style="display:contents"></div>
-      <div><label class="lab" for="sn-cash">เงินสำรองฉุกเฉิน</label><input class="in" type="number" inputmode="decimal" min="0" step="any" id="sn-cash" required></div>
-      <div><label class="lab" for="sn-inv">พอร์ตลงทุน</label><input class="in" type="number" inputmode="decimal" min="0" step="any" id="sn-inv" required></div>
-      <div class="btns" style="grid-column:1/-1"><button class="btn main">บันทึกยอดสิ้นเดือน</button><button type="button" class="btn danger" id="sn-del" data-act="snDelete" hidden>ลบยอดเดือนนี้</button></div>
-    </form>
-    <p class="small" id="sn-hp" hidden>หนี้เช่าซื้อไม่ต้องใส่ แอปตัดตามงวดให้เอง</p>
-  </div>
-
-  <div class="panel">
-    <div class="row"><h2>พอใช้หลังปีที่ 20 ไหม</h2><button class="btn" data-act="calc" data-v="mine">แก้เป้าหมาย</button></div>
-    <div class="meter"><i id="go-bar"></i></div>
-    <p id="go-say"></p><p class="small" id="go-note"></p>
-  </div>
-
-  <div class="panel">
-    <div class="row"><h2>ความมั่งคั่งสุทธิ</h2><button class="btn" data-act="calc" data-v="mine">ปรับตัวเลข</button></div>
+    <div class="row"><h2>ความมั่งคั่งสุทธิ</h2><button class="btn quiet" data-act="calc" data-v="mine">ปรับตัวเลข</button></div>
     <div class="seg" role="group" aria-label="ช่วงของกราฟ"><button data-act="zoom" data-v="3" id="zm-3">3 ปีแรก</button><button data-act="zoom" data-v="20" id="zm-20">ทั้ง 20 ปี</button></div>
     <div class="legend" id="pl-legend"></div>
     <div class="chart" id="pl-chart"></div>
     <p class="small" id="pl-assume"></p>
     <details><summary>ดูตัวเลขรายปี</summary><div class="scroll" id="pl-table"></div></details>
   </div>
-
-  <div class="panel"><h2>สิ่งที่ต้องทำในแต่ละช่วง</h2><div id="pl-phases"></div></div>
 </section>
 
-<!-- ==================== 2. วางแผน ==================== -->
+<!-- ==================== 3. ตัวเลขฉัน ==================== -->
 <section class="tab" id="tab-sim">
-  <div class="seg" role="group" aria-label="หัวข้อวางแผน">
-    <button data-act="calc" data-v="mine" id="cw-mine">ตัวเลขฉัน</button><button data-act="calc" data-v="debt" id="cw-debt">หนี้</button><button data-act="calc" data-v="test" id="cw-test">เหตุร้าย</button><button data-act="calc" data-v="invest" id="cw-invest">ลงทุน</button>
+  <div class="seg" role="group" aria-label="หัวข้อตัวเลขฉัน">
+    <button data-act="calc" data-v="mine" id="cw-mine">ข้อมูลหลัก</button><button data-act="calc" data-v="debt" id="cw-debt">หนี้</button><button data-act="calc" data-v="test" id="cw-test">เหตุร้าย</button><button data-act="calc" data-v="invest" id="cw-invest">ลงทุน</button>
   </div>
   <div id="calc-mine" class="tab on">
     <div class="panel"><h2>เงินเข้าและออกต่อเดือน</h2><div class="fields" id="fl-money"></div><dl class="stats light" id="mn-left"></dl><div class="note" id="mn-note"></div></div>
@@ -228,7 +267,7 @@ dialog .btn{width:100%}
     <button class="btn main" data-act="tab" data-v="plan">ดูแผนของฉัน</button>
   </div>
   <div id="calc-debt" class="tab on" hidden>
-    <div class="panel" id="db-none"><h2>ไม่มีหนี้</h2><p class="sub">ถ้ามีหนี้ ให้เพิ่มในส่วนตัวเลขฉัน</p></div>
+    <div class="panel" id="db-none"><h2>ไม่มีหนี้</h2><p class="sub">ถ้ามีหนี้ ให้เพิ่มในส่วนข้อมูลหลัก</p></div>
     <div id="db-all" class="tab on">
       <div class="panel"><h2>จ่ายแบบไหนหมดเมื่อไร</h2><div class="scroll" id="db-table"></div><p class="sub" id="db-say"></p>
         <div id="db-order"><label class="lab" for="order">ลำดับการโปะ</label><select class="in" id="order"><option value="rate">ดอกแพงสุดก่อน (ประหยัดที่สุด)</option><option value="small">ก้อนเล็กสุดก่อน (เห็นผลเร็ว)</option></select></div></div>
@@ -248,7 +287,7 @@ dialog .btn{width:100%}
   </div>
 </section>
 
-<!-- ==================== 3. พอร์ต ==================== -->
+<!-- ==================== 4. พอร์ต ==================== -->
 <section class="tab" id="tab-port">
   <div class="panel">
     <h2>เงินที่จะลงทุน</h2>
@@ -267,23 +306,15 @@ dialog .btn{width:100%}
   </div>
 </section>
 
-<!-- ==================== 4. เช็กลิสต์ ==================== -->
+<!-- ==================== 5. ย้อนหลังทั้งปี (เปิดจากหน้าเดือนนี้) ==================== -->
 <section class="tab" id="tab-check">
+  <button class="btn quiet" style="justify-self:start" data-act="ckNow"><svg class="i"><use href="#i-l"/></svg>กลับหน้าเดือนนี้</button>
   <div class="panel">
-    <div class="row"><h2>วินัยการเงิน</h2><label class="sub" style="display:flex;align-items:center;gap:8px">เริ่มแผน <input type="month" class="in" style="width:auto" id="ck-start"></label></div>
+    <div class="row"><h2>วินัยการเงิน</h2><div class="sub" style="display:flex;align-items:center;gap:8px">เริ่มแผน <label class="ym"><span data-ym="ck-start"></span><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><input type="month" id="ck-start" aria-label="เดือนที่เริ่มแผน"></label></div></div>
     <dl class="stats light" id="ck-stats"></dl>
   </div>
-  <div class="seg" role="group" aria-label="มุมมองเช็กลิสต์">
-    <button data-act="ckView" data-v="month" id="cv-month">รายเดือน</button><button data-act="ckView" data-v="phase" id="cv-phase">ตามเฟส</button><button data-act="ckView" data-v="year" id="cv-year">รายปี</button>
-  </div>
-  <div id="ck-month" class="panel">
-    <div class="row" style="flex-wrap:nowrap"><button class="btn icon" data-act="ckStep" data-v="-1" aria-label="เดือนก่อน"><svg class="i"><use href="#i-l"/></svg></button>
-      <input type="month" class="in" style="max-width:190px" id="ck-pick" aria-label="เลือกเดือน"><button class="btn icon" data-act="ckStep" data-v="1" aria-label="เดือนถัดไป"><svg class="i"><use href="#i-r"/></svg></button></div>
-    <div><h3 id="ck-title"></h3><p class="sub" id="ck-sub"></p></div>
-    <div class="meter"><i id="ck-bar"></i></div>
-    <ul class="list" id="ck-list"></ul>
-    <form id="ck-form" class="row" style="flex-wrap:nowrap"><input class="in" id="ck-new" maxlength="120" required placeholder="เพิ่มรายการของเดือนนี้" aria-label="รายการใหม่"><button class="btn main">เพิ่ม</button></form>
-    <div class="btns"><button class="btn" data-act="ckAll">ติ๊กครบทั้งเดือน</button><button class="btn" data-act="ckClear">ล้างติ๊ก</button><button class="btn" data-act="ckNow">ไปเดือนนี้</button></div>
+  <div class="seg" role="group" aria-label="มุมมองย้อนหลัง">
+    <button data-act="ckView" data-v="year" id="cv-year">รายปี</button><button data-act="ckView" data-v="phase" id="cv-phase">ตามช่วงของแผน</button>
   </div>
   <div id="ck-phase" class="tab on" hidden></div>
   <div id="ck-year" class="tab on" hidden>
@@ -293,10 +324,10 @@ dialog .btn{width:100%}
   </div>
 </section>
 
-<!-- ==================== 5. รับ-จ่าย ==================== -->
+<!-- ==================== 6. รับ-จ่าย ==================== -->
 <section class="tab" id="tab-cash">
   <div class="panel">
-    <div class="row"><h2>รายรับ รายจ่ายจริง</h2><input type="month" class="in" style="width:auto" id="cf-pick" aria-label="เลือกเดือน"></div>
+    <div class="row"><h2>รายรับ รายจ่ายจริง</h2><label class="ym"><span data-ym="cf-pick"></span><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><input type="month" id="cf-pick" aria-label="เลือกเดือน"></label></div>
     <dl class="stats light" id="cf-stats"></dl>
     <p class="sub" id="cf-say"></p>
     <div class="note" id="cf-sample" hidden>เดือนนี้มีแต่รายการตัวอย่างที่แอปเวอร์ชันเก่าเติมให้เอง จึงยังไม่นับรวมในยอดออมสะสม
@@ -322,11 +353,11 @@ dialog .btn{width:100%}
 </main>
 
 <nav class="nav" aria-label="เมนูหลัก"><div>
+  <button data-act="tab" data-v="month"><svg class="i"><use href="#i-check"/></svg>เดือนนี้</button>
   <button data-act="tab" data-v="plan"><svg class="i"><use href="#i-path"/></svg>แผน 20 ปี</button>
-  <button data-act="tab" data-v="sim"><svg class="i"><use href="#i-sim"/></svg>วางแผน</button>
-  <button data-act="tab" data-v="port"><svg class="i"><use href="#i-pie"/></svg>พอร์ต</button>
-  <button data-act="tab" data-v="check"><svg class="i"><use href="#i-check"/></svg>เช็กลิสต์</button>
   <button data-act="tab" data-v="cash"><svg class="i"><use href="#i-wallet"/></svg>รับ-จ่าย</button>
+  <button data-act="tab" data-v="port"><svg class="i"><use href="#i-pie"/></svg>พอร์ต</button>
+  <button data-act="tab" data-v="sim"><svg class="i"><use href="#i-sim"/></svg>ตัวเลขฉัน</button>
 </div></nav>
 
 <dialog id="dlg-backup" aria-labelledby="bk-h">
@@ -337,6 +368,20 @@ dialog .btn{width:100%}
   <input type="file" id="bk-file" accept=".json,application/json" hidden>
   <button class="btn" data-act="remind">เตือนทุกวันที่ 1 ในปฏิทิน</button>
   <button class="btn" data-act="csvAll">ส่งออกรับ-จ่ายทุกเดือน (CSV)</button>
+  <button class="btn quiet" data-act="closeDlg">ปิด</button>
+</dialog>
+<dialog id="dlg-snap" aria-labelledby="sn-h">
+  <div class="row"><h2 id="sn-h" tabindex="-1" autofocus style="outline:0">ยอดสิ้นเดือน</h2><label class="ym"><span data-ym="sn-month"></span><svg class="i" aria-hidden="true"><use href="#i-l"/></svg><input type="month" id="sn-month" aria-label="เดือนของยอดจริง"></label></div>
+  <p class="sub">ดูยอดล่าสุดจากแอปธนาคารแล้วใส่ตามนี้</p>
+  <form id="sn-form">
+    <div id="sn-debts" style="display:contents"></div>
+    <label class="sf"><span><b>เงินสำรองฉุกเฉิน</b><small id="sn-cash-p"></small></span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="sn-cash" required></label>
+    <label class="sf"><span><b>พอร์ตลงทุน</b><small id="sn-inv-p"></small></span><input class="in" type="number" inputmode="decimal" min="0" step="any" id="sn-inv" required></label>
+    <p class="small" id="sn-hp" hidden>หนี้เช่าซื้อไม่ต้องใส่ แอปตัดตามงวดให้เอง</p>
+    <div class="note good" id="sn-live" role="status" hidden></div>
+    <button class="btn main">บันทึก</button>
+  </form>
+  <button class="btn danger" id="sn-del" data-act="snDelete" hidden>ลบยอดเดือนนี้</button>
   <button class="btn quiet" data-act="closeDlg">ปิด</button>
 </dialog>
 <dialog id="dlg-debt" aria-labelledby="dd-h">
@@ -570,6 +615,10 @@ function change(msg, fn) {
 // =====================================================================
 const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const ymText = ym => TH_M[+ym.slice(5) - 1] + ' ' + (+ym.slice(0, 4) + 543);
+const TH_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+const ymFull = ym => TH_FULL[+ym.slice(5) - 1] + ' ' + (+ym.slice(0, 4) + 543);
+const ymMini = ym => TH_M[+ym.slice(5) - 1] + ' ' + String(+ym.slice(0, 4) + 543).slice(2);
+const setYM = (id, ym) => { $(id).value = ym; document.querySelector(`[data-ym="${id}"]`).textContent = ymFull(ym); };   // ช่องเดือนของเบราว์เซอร์แสดงเป็นภาษาของเครื่อง จึงแสดงข้อความไทยทับ
 const comma = n => Math.round(Math.abs(n)).toLocaleString('en-US');
 const baht = n => (Math.round(n) < 0 ? '-' : '') + '฿' + comma(n);
 const signed = n => (n >= 0 ? '+' : '-') + '฿' + comma(n);
@@ -661,32 +710,62 @@ function forecast(sn, o) {
 const track = () => { const sn = latestSnap(nowYM()); return sn ? forecast(sn) : plan().mid; };
 const realAt = (v, m) => v / Math.pow(1 + S.plan.infl / 100, m / 12);
 
-function renderNow() {
-  const pm = planMonthOf(nowYM()), m = Math.max(1, Math.min(MONTHS, pm)), r = track().rows[m], items = [];
-  $('nw-demo').hidden = S.mine;
-  $('nw-title').textContent = pm < 1 ? `เดือนแรกของแผน ${ymText(CK.planStartMonth)}` : 'เงินเดือนนี้ไปที่ไหน';
-  r.pays.filter(q => q.pay + q.pre > 1).forEach(q => items.push([q.name, q.pay + q.pre, q.pre > 1 ? `ค่างวด ${baht(q.pay)} และโปะ ${baht(q.pre)}` : 'ค่างวด']));
-  if (r.toEm > 1) items.push(['เงินสำรอง', r.toEm, `เป้า ${baht(r.phase === '1A' ? S.plan.starter : fullTarget(S.plan))}`]);
-  if (r.save > 1) items.push(['ลงทุน', r.save, 'แบ่งตาม 70/20/10']);
-  items.push(['ค่าใช้จ่าย', S.plan.spend, 'ใช้ได้ไม่เกินนี้']);
-  $('nw-list').innerHTML = items.map(([a, v, b]) => `<li><div class="g"><b>${esc(a)}</b><br><span class="small">${b}</span></div><span class="num">${baht(v)}</span></li>`).join('');
+const rowsOf = ym => ym === nowYM() ? track().rows : plan().mid.rows;
+const CAT = { em: 'p3', debt: 'p1', live: 'p4', invest: 'p2' };   // สีของเงินแต่ละส่วนในหน้าเดือนนี้
+const prevMissing = () => { const p = addYM(nowYM(), -1); return new Date().getDate() <= 10 && planMonthOf(p) >= 1 && planMonthOf(p) <= MONTHS && !SN[p]; };
+function renderMonthHead() {
+  const now = nowYM(), m = planMonthOf(ckMonth), s = monthStats(ckMonth), ph = phaseOf(ckMonth), cur = ckMonth === now;
+  $('mo-head').textContent = s.full ? (cur ? 'เดือนนี้ทำครบแล้ว' : 'ทำครบแล้ว') : s.done ? `ทำแล้ว ${s.done} จาก ${s.total} อย่าง` : `มี ${s.total} อย่างต้องทำ`;
+  $('mo-sub').textContent = m < 1 ? `อีก ${1 - m} เดือนจะเริ่มแผน` : m > MONTHS ? 'ครบ 20 ปีแล้ว' : `เดือนที่ ${m} ของแผน ช่วง${PHASE_NAME[ph]}`;
+  $('mo-now').hidden = cur;
+  const t = ph === 'pre' ? [] : tasksOf(ckMonth).filter(q => q.amt > 1);
+  $('mo-split').hidden = t.length < 2;
+  $('mo-split').innerHTML = `<b>เงินเดือนนี้ ${baht(t.reduce((a, q) => a + q.amt, 0))} แบ่งแบบนี้</b><div class="split" aria-hidden="true">${t.map(q => `<i class="${CAT[q.cat]}" style="flex:${q.amt}"></i>`).join('')}</div>`;
+  $('mo-more').hidden = $('sn-status').hidden = !cur;
+  if (cur) { renderMonthGoal(); renderStatus(); }
+}
+function renderMonthGoal() {
+  const T = track(), pm = planMonthOf(nowYM()), m = Math.max(1, Math.min(MONTHS, pm)), r = T.rows[m], p = S.plan, ph = phaseOf(nowYM()), sn = latestSnap();
+  const c = CK.monthlyChecks[nowYM()] || {}, ticked = cat => (!sn || sn.ym < nowYM()) && tasksOf(nowYM()).some(q => q.cat === cat && c[q.id]);
+  // มียอดจริงใช้ยอดจริง ถ้าไม่มีประมาณจากแผน แล้วบวกเงินเดือนนี้เมื่อติ๊กว่าโอนแล้ว
+  const base = sn ? { em: sn.cash, debt: sn.debt, asset: sn.invest } : plan().mid.rows[Math.max(0, m - 1)];
+  const lastOf = k => { let b = 0; for (let i = m; i <= MONTHS; i++) if (T.rows[i].phase === k) b = i; return b; };
+  let g = null;
+  if (ph === 'pre' || ph === '1A' || ph === '2') { const full = ph === '2', to = full ? fullTarget(p) : p.starter, v = base.em + (ticked('em') ? r.toEm : 0), end = lastOf(full ? '2' : '1A'); g = { t: full ? 'เงินสำรองเต็มจำนวน' : 'เงินสำรองก้อนแรก', f: to > 0 ? v / to : 1, a: `${baht(v)} จาก ${baht(to)}`, end }; }
+  else if (ph === '1B') { const all = plan().mid.rows[0].debt, v = Math.min(all, ticked('debt') ? r.debt : base.debt); g = { t: 'ปลดหนี้ไปแล้ว', f: all > 0 ? 1 - v / all : 1, a: `เหลือหนี้ ${baht(v)}`, end: T.debtFree }; }
+  else if (p.want > 0) { const need = p.want * 1200 / p.draw, v = realAt(base.asset, m), hit = T.rows.findIndex((q, i) => i >= m && realAt(q.asset, i) >= need); g = { t: 'พอร์ตไปสู่เป้า', f: v / need, a: `${short(v)} จาก ${short(need)}`, end: hit, sub: 'คิดเป็นค่าเงินวันนี้' }; }
+  $('mo-goal').hidden = !g;
+  if (g) { const f = Math.max(0, Math.min(1, g.f)), est = !sn && m > 1; $('mo-goal').innerHTML = `<div class="row"><h2>${g.t}</h2><span class="num pos">${Math.floor(f * 100)}%</span></div><div class="meter"><i style="width:${f * 100}%"></i></div><div class="row sub"><b>${g.a}</b><span>${g.end > 0 && f < 1 && !T.borrowed ? 'ตามแผนครบ ' + ymText(ymOf(g.end)) : ''}</span></div>${est || g.sub ? `<p class="small">${[g.sub, est && 'ประมาณจากแผน ใส่ยอดสิ้นเดือนแล้วจะตรงขึ้น'].filter(Boolean).join(' ')}</p>` : ''}`; }
+  const y20 = T.rows[MONTHS].asset, left = T.debtFree - Math.max(0, pm), bad = T.fastFree === null || T.borrowed;
+  const port = `พอร์ตราว ${short(y20)} ในปีที่ 20`;
+  $('mo-free').textContent = bad ? 'แผนตอนนี้ยังปิดหนี้ไม่ได้' : T.debtFree === null ? 'ยังเหลือหนี้ดอกต่ำในปีที่ 20' : T.debtFree > 0 && left >= 0 && (!sn || sn.debt > 0) ? 'หมดหนี้ ' + ymText(ymOf(T.debtFree)) : 'ไม่มีหนี้แล้ว';
+  $('mo-free-s').textContent = bad ? 'ดูว่าต้องปรับอะไรในแผน 20 ปี' : T.debtFree > 0 && left > 0 && (!sn || sn.debt > 0) ? `อีก ${monthsText(left)} แล้วไปต่อจนมี${port}` : 'ตามแผนมี' + port;
+}
+function renderMonth() {
+  setYM('ck-pick', ckMonth);
+  const now = nowYM(), cur = ckMonth === now, c = CK.monthlyChecks[ckMonth] || {}, r = rowsOf(now)[Math.max(1, Math.min(MONTHS, planMonthOf(now)))];
+  $('nw-demo').hidden = S.mine; $('nw-late').hidden = !(cur && prevMissing()); $('nw-late-t').textContent = `ยังไม่ได้ใส่ยอดสิ้นเดือน ${ymText(addYM(now, -1))}`;
+  $('mo-list-h').textContent = cur ? 'ต้องทำเดือนนี้' : 'รายการของเดือนนั้น';
+  const li = (attr, on, b, sub, x) => `<li><label class="check"><input type="checkbox" ${attr} ${on ? 'checked' : ''}><span><b>${esc(b)}</b>${sub ? `<br><span class="sub">${esc(sub)}</span>` : ''}</span></label>${x || ''}</li>`;
+  const tail = t => t.log ? (ckMonth <= now ? `<button class="btn ${SN[ckMonth] ? '' : 'main'}" data-act="snap">${SN[ckMonth] ? 'แก้ยอด' : 'ใส่ยอด'}</button>` : '') : t.amt > 1 ? `<span class="num amt">${baht(t.amt)}<i class="${CAT[t.cat]}"></i></span>` : '';
+  $('ck-list').innerHTML = tasksOf(ckMonth).map(t => li(`data-tick="${t.id}"`, c[t.id], t.title, t.sub, tail(t))).join('') + (CK.customTasks[ckMonth] || []).map(t => li(`data-ctick="${esc(t.id)}"`, t.checked, t.title, '', `<button class="btn icon quiet" data-act="ckDel" data-v="${esc(t.id)}" aria-label="ลบ ${esc(t.title)}">${icon('del')}</button>`)).join('');
   const notes = [], has = Object.keys(CF).length + Object.keys(SN).length + Object.keys(CK.monthlyChecks).length, age = S.backupAt ? (Date.now() - Date.parse(S.backupAt)) / 864e5 : Infinity;
   if (r.borrow > 1) notes.push(`<div class="note bad">รายได้ไม่พอ ขาดอีก ${baht(r.borrow)} ต่อเดือน ลดค่าใช้จ่ายหรือคุยกับเจ้าหนี้เพื่อลดค่างวดก่อนทำอย่างอื่น</div>`);
-  if (has && age > 30) notes.push(`<div class="note">${S.backupAt ? `สำรองข้อมูลครั้งล่าสุด ${Math.floor(age)} วันก่อน` : 'ยังไม่เคยสำรองข้อมูล'} ข้อมูลอยู่ในเครื่องนี้ที่เดียว<div class="btns"><button class="btn" data-act="exportJSON">สำรองตอนนี้</button></div></div>`);
-  $('nw-notes').innerHTML = notes.join('');
+  if (S.mine && has && age > 30) notes.push(`<div class="strip"><span>${S.backupAt ? `สำรองข้อมูลครั้งล่าสุด ${Math.floor(age)} วันก่อน` : 'ยังไม่เคยสำรองข้อมูล'}</span><button data-act="exportJSON">สำรองตอนนี้</button></div>`);
+  $('nw-notes').innerHTML = cur ? notes.join('') : ''; $('nw-notes').hidden = !cur || !notes.length;
+  renderMonthHead();
 }
 
 let snMonth = nowYM(), zoom = 20;
 function renderPlan() {
-  renderNow();
   const p = S.plan, P = plan(), M = P.mid, r = M.rows, f = M.debtFree, ff = M.fastFree, y20 = r[MONTHS].asset, had = r[0].debt > 0;
   const good = ff !== null && !M.borrowed;
-  $('pl-head').textContent = !good ? 'งบตอนนี้ยังปิดหนี้ไม่ได้ใน 20 ปี' : (f === null ? `ปีที่ 20 เหลือหนี้ดอกต่ำ ${short(r[MONTHS].debt)}` : f === 0 ? 'ไม่มีหนี้แล้ว' : 'หมดหนี้ทุกก้อน ' + ymText(ymOf(f))) + ' และมีพอร์ตราว ' + short(y20) + (f === null ? '' : ' ในปีที่ 20');
-  $('pl-sub').textContent = !good ? 'ลองลดค่าใช้จ่าย เพิ่มรายได้ หรือลดดอกเบี้ยในหน้าวางแผน' : (had && ff && (f === null || ff < f) ? `หนี้ดอกแพงหมดก่อนใน ${ymText(ymOf(ff))} ` : '') + `ผลตอบแทนจริงไม่แน่นอน พอร์ตอาจอยู่ระหว่าง ${short(P.lo.rows[MONTHS].asset)} ถึง ${short(P.hi.rows[MONTHS].asset)}`;
+  $('pl-head').textContent = !good ? 'งบตอนนี้ยังปิดหนี้ไม่ได้ใน 20 ปี' : f === null ? `ปีที่ 20 เหลือหนี้ดอกต่ำ ${short(r[MONTHS].debt)}` : f === 0 ? 'ไม่มีหนี้แล้ว' : 'หมดหนี้ ' + ymText(ymOf(f));
+  $('pl-port').textContent = good ? `ปีที่ 20 มีพอร์ตราว ${short(y20)}` : ''; $('pl-port').hidden = !good;
+  $('pl-sub').textContent = !good ? 'ลองลดค่าใช้จ่าย เพิ่มรายได้ หรือลดดอกเบี้ยในหน้าตัวเลขฉัน' : (had && ff && (f === null || ff < f) ? `หนี้ดอกแพงหมดก่อนใน ${ymText(ymOf(ff))} ` : '') + `ผลตอบแทนไม่แน่นอน อาจได้ ${short(P.lo.rows[MONTHS].asset)} ถึง ${short(P.hi.rows[MONTHS].asset)}`;
   const pr = phaseRanges(), pm = planMonthOf(nowYM()), at = Math.min(MONTHS, Math.max(1, pm)), x = (at - 1) / (MONTHS - 1) * 100;
   $('pl-route').innerHTML = `<span class="now ${x < 22 ? 'l' : x > 78 ? 'r' : ''}" style="left:${x}%">${pm < 1 ? 'ยังไม่เริ่มแผน' : pm > MONTHS ? 'ครบแผนแล้ว' : 'วันนี้ เดือนที่ ' + pm}</span><div class="bar" aria-hidden="true">${pr.map(q => `<i class="${q.cls}" style="flex:${q.b - q.a + 1}"></i>`).join('')}</div><div class="ends"><span>${ymText(CK.planStartMonth)}</span><span>${ymText(ymOf(MONTHS))}</span></div>`;
   const can = realAt(y20, MONTHS) * p.draw / 1200;
-  $('pl-stats').innerHTML = stat('เริ่มลงทุน', M.investStart ? ymText(ymOf(M.investStart)) : '-', M.investStart ? 'เดือนที่ ' + M.investStart : 'ยังไม่ถึงใน 20 ปี') + stat('พอร์ตปีที่ 10', short(r[120].asset), 'เงินวันนี้ ' + short(realAt(r[120].asset, 120))) + stat('ใช้ได้ต่อเดือน', baht(can), 'หลังปีที่ 20 ค่าเงินวันนี้');
 
   const n = zoom === 3 ? 36 : 20, step = zoom === 3 ? 1 : 12;      // 3 ปีแรกดูรายเดือน, 20 ปีดูรายปี
   const pts = fn => Array.from({ length: n + 1 }, (_, i) => ({ x: i, y: fn(i * step) }));
@@ -704,15 +783,16 @@ function renderPlan() {
     const last = r[q.b], names = [...new Set(r.slice(q.a, q.b + 1).flatMap(w => w.pays.filter(d => d.pre > 1).map(d => d.name)))].map(esc).join(' แล้ว ');
     return { '1A': () => `เก็บให้ถึง ${baht(p.starter)} ก่อน เรื่องฉุกเฉินจะได้ไม่กลายเป็นหนี้ใหม่`, '1B': () => names ? `จ่ายค่างวดครบทุกก้อน แล้วเทเงินที่เหลือทั้งหมดไปที่ ${names}` : 'จ่ายค่างวดให้ครบทุกก้อน', '2': () => `เก็บต่อให้ครบ ${baht(fullTarget(p))} หรือ ${+(fullTarget(p) / (p.spend || 1)).toFixed(1)} เท่าของค่าใช้จ่าย ก่อนเริ่มเสี่ยงกับตลาด`, '3': () => `เริ่มเดือนละ ${baht(r[q.a + 1 > q.b ? q.a : q.a + 1].save)} และเพิ่มปีละ ${pct(p.stepUp)} ปลายช่วงมีพอร์ตราว ${short(last.asset)}`, '4': () => 'ทยอยย้ายจากหุ้นไปตราสารหนี้ เพราะถ้าตลาดตกช่วงนี้จะไม่มีเวลารอฟื้น' }[q.key]();
   };
-  $('pl-phases').innerHTML = pr.map(q => `<div class="phase"><i class="${q.cls}"></i><h3>${q.name}</h3><p class="small">เดือนที่ ${q.a === q.b ? q.a : q.a + '–' + q.b} (${ymText(ymOf(q.a))}${q.a === q.b ? '' : ' ถึง ' + ymText(ymOf(q.b))})</p><p class="sub">${say(q)}</p></div>`).join('');
-  renderGoal(can); renderSnap();
+  $('pl-phases').innerHTML = pr.map((q, i) => { const here = at >= q.a && at <= q.b; return `<details class="ph" ${here ? 'open' : ''}><summary><i class="${q.cls}"></i><b>${q.name}</b><span>${ymMini(ymOf(q.a))}${q.a === q.b ? '' : ' ถึง ' + ymMini(ymOf(q.b))}</span></summary><div><p class="sub">${say(q)}</p>${here && pm >= 1 && pm <= MONTHS ? '<p class="sub here">ตอนนี้อยู่ช่วงนี้</p>' : ''}</div></details>`; }).join('');
+  renderGoal(can);
 }
 function renderGoal(can) {
   const p = S.plan, need = p.want * 1200 / p.draw, M = plan().mid, hit = M.rows.findIndex((q, m) => m > 0 && realAt(q.asset, m) >= need);
-  $('go-bar').style.width = Math.min(100, p.want ? can / p.want * 100 : 100) + '%';
+  $('go-two').innerHTML = `<div><dt>แผนนี้ใช้ได้เดือนละ</dt><dd class="${can >= p.want ? 'pos' : ''}">${baht(can)}</dd></div><div><dt>เป้าที่ตั้งไว้</dt><dd>${baht(p.want)}</dd></div>`;
   const incNeed = M.rows[MONTHS].budget + p.spend * Math.pow(1 + p.infl / 100, 20), grow = p.income > 0 ? (Math.pow(incNeed / p.income, 1 / 20) - 1) * 100 : 0;
   let t;
-  if (p.want <= 0) t = 'ใส่เงินที่อยากใช้ต่อเดือนในหน้าวางแผน เพื่อดูว่าแผนนี้พอหรือไม่';
+  if (p.want <= 0) t = 'ใส่เงินที่อยากใช้ต่อเดือนในหน้าตัวเลขฉัน เพื่อดูว่าแผนนี้พอหรือไม่';
+  else if (hit > 0 && can >= p.want) t = `พอ และถึงเป้าตั้งแต่ปีที่ ${Math.ceil(hit / 12)} (${ymText(ymOf(hit))}) ต้องมีพอร์ตราว ${short(need)} ทั้งหมดคิดเป็นค่าเงินวันนี้`;
   else if (hit > 0) t = `อยากใช้เดือนละ ${baht(p.want)} ต้องมีพอร์ตราว ${short(need)} ในค่าเงินวันนี้ แผนนี้ถึงในปีที่ ${Math.ceil(hit / 12)} (${ymText(ymOf(hit))})`;
   else {
     let lo = 0, hi = Math.max(1000, p.want * 4); const ok = x => realAt(run({ income: p.income + x }).rows[MONTHS].asset, MONTHS) >= need;
@@ -720,28 +800,41 @@ function renderGoal(can) {
     t = `อยากใช้เดือนละ ${baht(p.want)} แผนนี้ไปถึง ${Math.round(can / p.want * 100)}% ใน 20 ปี` + (hi ? ` ถ้าจะให้ถึง ต้องมีเงินเหลือเพิ่มราวเดือนละ ${baht(Math.ceil(hi / 100) * 100)} ตั้งแต่วันนี้` : ' ต้องลดเป้าหรือเพิ่มเวลา');
   }
   $('go-say').textContent = t;
-  $('go-note').textContent = `แผนนี้เพิ่มยอดลงทุนทุกปี รายได้จึงต้องโตเฉลี่ยราว ${grow.toFixed(1)}% ต่อปี ถ้าเงินเดือนโตช้ากว่านี้ ให้ลดช่อง "เพิ่มยอดลงทุนทุกปี"`;
+  $('go-note').textContent = `มีเงื่อนไข: รายได้ต้องโตเฉลี่ยราว ${grow.toFixed(1)}% ต่อปี เพราะแผนเพิ่มยอดลงทุนทุกปี ถ้าโตช้ากว่านี้ ให้ลดช่อง "เพิ่มยอดลงทุนทุกปี"`;
 }
 function renderSnap() {
   const ex = SN[snMonth], pm = planMonthOf(snMonth), row = pm >= 1 && pm <= MONTHS ? plan().mid.rows[pm] : null;
-  $('sn-month').value = snMonth; $('sn-del').hidden = !ex;
+  setYM('sn-month', snMonth); $('sn-month').max = nowYM(); $('sn-del').hidden = !ex;
   const list = S.debts.filter(d => d.type !== 'hp'), sig = list.map(d => d.id + d.name).join('|') + snMonth, bals = ex && balsOf(ex, Math.max(0, pm));
   if ($('sn-debts').dataset.sig !== sig || !$('sn-form').contains(document.activeElement)) {
     $('sn-debts').dataset.sig = sig;
-    $('sn-debts').innerHTML = list.map(d => `<div><label class="lab" for="sd-${d.id}">${esc(d.name)} คงเหลือ</label><input class="in" type="number" inputmode="decimal" min="0" step="any" required id="sd-${d.id}" data-sd="${d.id}" value="${ex ? Math.round(bals[d.id] * 100) / 100 : ''}" placeholder="${row ? 'แผน ' + comma(row.bals[d.id]) : ''}"></div>`).join('');
+    $('sn-debts').innerHTML = list.map(d => `<label class="sf"><span><b>${esc(d.name)} คงเหลือ</b><small>${row ? 'ตามแผน ' + baht(row.bals[d.id]) : ''}</small></span><input class="in" type="number" inputmode="decimal" min="0" step="any" required id="sd-${d.id}" data-sd="${d.id}" value="${ex ? Math.round(bals[d.id] * 100) / 100 : ''}"></label>`).join('');
   }
-  [['sn-cash', 'cash', 'em'], ['sn-inv', 'invest', 'asset']].forEach(([id, k, rk]) => { const e = $(id); if (document.activeElement !== e) e.value = ex ? ex[k] : ''; e.placeholder = row ? 'แผน ' + comma(row[rk]) : ''; });
+  [['sn-cash', 'cash', 'em'], ['sn-inv', 'invest', 'asset']].forEach(([id, k, rk]) => { const e = $(id); if (document.activeElement !== e) e.value = ex ? ex[k] : ''; $(id + '-p').textContent = row ? 'ตามแผน ' + baht(row[rk]) : ''; });
   $('sn-hp').hidden = !S.debts.some(d => d.type === 'hp');
-  const sn = latestSnap();
-  if (!sn) { $('sn-status').innerHTML = '<p class="sub">ใส่ยอดจริงเดือนละครั้ง แอปจะบอกว่าเร็วหรือช้ากว่าแผน และคำนวณวันหมดหนี้ใหม่จากยอดจริง</p>'; return; }
+  snLive();
+}
+function readSnap() {                      // อ่านยอดที่กรอกในแผ่นบันทึก
+  const debts = {}, m = planMonthOf(snMonth), row = plan().mid.rows[Math.max(0, Math.min(MONTHS, m))];
+  S.debts.forEach(d => { const el = document.querySelector(`[data-sd="${d.id}"]`); debts[d.id] = el ? posNum(el.value) : row.bals[d.id] || 0; });
+  return { debt: Object.values(debts).reduce((a, b) => a + b, 0), debts, cash: posNum($('sn-cash').value), invest: posNum($('sn-inv').value) };
+}
+const versus = d => Math.abs(d) < 500 ? 'ตรงตามแผน' : d > 0 ? `ดีกว่าแผน ${baht(d)}` : `ต่ำกว่าแผน ${baht(-d)}`;
+function snLive() {                        // เทียบกับแผนให้เห็นทันทีก่อนกดบันทึก
+  const m = planMonthOf(snMonth), box = $('sn-live'), ready = [...$('sn-form').querySelectorAll('input')].every(i => i.value !== '') && m >= 1 && m <= MONTHS;
+  box.hidden = !ready; if (!ready) return;
+  const q = readSnap(), d = q.invest + q.cash - q.debt - plan().mid.net(m); box.textContent = 'รวมแล้ว' + versus(d); box.classList.toggle('good', d > -500);
+}
+function renderStatus() {
+  const sn = latestSnap(); if (!sn) { $('sn-status').hidden = true; return; }
   const M = plan().mid, d = sn.invest + sn.cash - sn.debt - M.net(sn.m), F = forecast(sn), k = M.fastFree && F.fastFree && sn.m < M.fastFree ? 'fastFree' : 'debtFree', what = k === 'fastFree' && M.fastFree !== M.debtFree ? 'หนี้ดอกแพง' : 'หนี้ทั้งหมด';
-  const head = Math.abs(d) < 500 ? 'ตรงตามแผน' : d > 0 ? `ดีกว่าแผน ${baht(d)}` : `ต่ำกว่าแผน ${baht(-d)}`;
+  const head = versus(d);
   const when = sn.debt <= 0 ? 'ไม่มีหนี้เหลือแล้ว' : F[k] === null ? 'ถ้าเดินต่อจากยอดนี้จะยังปิดหนี้ไม่ได้ในช่วงแผน' : `เดินต่อจากยอดนี้${what}จะหมด ${ymText(ymOf(F[k]))}` + (M[k] ? (F[k] === M[k] ? ' ตามแผน' : F[k] < M[k] ? ` เร็วขึ้น ${M[k] - F[k]} เดือน` : ` ช้าลง ${F[k] - M[k]} เดือน`) : '');
   $('sn-status').innerHTML = `<div class="note ${d < -500 ? '' : 'good'}"><b>${ymText(sn.ym)}: ${head}</b><br>${when} และมีพอร์ตราว ${short(F.rows[MONTHS].asset)} ในปีที่ 20</div>`;
 }
 
 // =====================================================================
-// 5. หน้าวางแผน: ตัวเลขของฉัน / หนี้ / เหตุร้าย / ลงทุน
+// 5. หน้าตัวเลขฉัน: ข้อมูลหลัก / หนี้ / เหตุร้าย / ลงทุน
 // =====================================================================
 let calcView = 'mine';
 const fieldHTML = k => { const f = FIELDS[k]; return `<div class="f"><label>${f.t}<input class="in" type="number" inputmode="decimal" min="${f.min || 0}" max="${f.max}" step="any" data-f="${k}"></label><input type="range" min="${f.min || 0}" max="${f.top}" step="${f.step}" data-r="${k}" aria-label="${f.t}"><p class="hint" data-h="${k}" hidden></p></div>`; };
@@ -832,32 +925,47 @@ function renderPort() {
 // =====================================================================
 // 7. หน้าเช็กลิสต์ (งานแต่ละเดือนมาจากแผนที่คำนวณไว้)
 // =====================================================================
-let ckView = 'month', ckMonth = nowYM(), ckYear = +ckMonth.slice(0, 4), openPhase = null;
+let ckView = 'year', ckMonth = nowYM(), ckYear = +ckMonth.slice(0, 4), openPhase = null;
 function phaseOf(ym) {
   // เดือนที่ผ่านมาแล้วและเคยติ๊กไว้ ให้คงงานชุดเดิม แม้ปรับแผนภายหลัง
   if (ym < nowYM()) { const c = CK.monthlyChecks[ym] || {}, n = {}; for (const id in c) { const t = /^(pre|p1a|p1b|p2|p3|p4)_/.exec(id); if (t) n[t[1]] = (n[t[1]] || 0) + 1; } const k = Object.keys(n).sort((a, b) => n[b] - n[a])[0]; if (k) return { pre: 'pre', p1a: '1A', p1b: '1B', p2: '2', p3: '3', p4: '4' }[k]; }
-  const m = planMonthOf(ym); return m < 1 ? 'pre' : plan().mid.rows[Math.min(m, MONTHS)].phase;
+  const m = planMonthOf(ym); return m < 1 ? 'pre' : rowsOf(ym)[Math.min(m, MONTHS)].phase;
 }
 const PHASE_NAME = { pre: 'ก่อนเริ่มแผน', '1A': 'สำรองก้อนแรก', '1B': 'ปิดหนี้ดอกแพง', '2': 'สำรองให้ครบ', '3': 'ลงทุนสม่ำเสมอ', '4': 'ลดความเสี่ยง' };
+// งานหนึ่งรายการ: [รหัส, ชื่อ, คำอธิบาย, ยอดเงิน, หมวดเงิน]  รหัสห้ามเปลี่ยน เพราะใช้จำว่าติ๊กแล้ว
 function tasksOf(ym) {
-  const ph = phaseOf(ym), m = planMonthOf(ym), r = plan().mid.rows[Math.max(1, Math.min(m, MONTHS))], p = S.plan, t = [], same = r.phase === ph;
-  const pre = r.pays.filter(q => q.pre > 1), owe = r.pays.some(q => q.pay > 0), limit = `ใช้จ่ายไม่เกิน ${baht(p.spend)}`;
-  const payText = 'จ่ายค่างวดครบทุกก้อน ' + (owe ? baht(r.pays.reduce((a, q) => a + q.pay, 0)) : ''), log = id => [id, 'บันทึกรับ-จ่าย และยอดจริงสิ้นเดือน', 'ใช้เวลาไม่กี่นาที แต่ทำให้แผนตรงกับชีวิตจริง'];
-  if (ph === 'pre') t.push(['pre_1', 'บันทึกรายรับและรายจ่ายจริง', 'ดูว่าเหลือเงินต่อเดือนเท่าไร'], ['pre_2', limit, 'ไม่สร้างหนี้ใหม่เพิ่ม'], ['pre_3', 'เปิดบัญชีแยกสำหรับเงินสำรอง', 'เลือกบัญชีที่ถอนได้ทันที']);
-  else if (ph === '1A') t.push(['p1a_1', `โอน ${same ? baht(r.toEm) : 'เงินเหลือ'} เข้าบัญชีเงินสำรองทันทีที่เงินเดือนออก`, `เป้าก้อนแรก ${baht(p.starter)}`], ['p1a_2', payText, 'ตั้งตัดบัญชีอัตโนมัติจะไม่พลาด'], ['p1a_3', limit, 'ไม่รูดบัตรเพิ่มและไม่สร้างหนี้ใหม่'], log('p1a_4'));
-  else if (ph === '1B') t.push(['p1b_1', same && pre.length ? 'จ่ายค่างวดครบ และโปะ ' + pre.map(q => `${q.name} ${baht(q.pre)}`).join(', ') : payText, 'แจ้งผู้ให้กู้ว่าส่วนที่เกินให้ตัดเงินต้น'], ['p1b_2', 'ไม่แตะเงินสำรอง', 'ถ้าจำเป็นต้องใช้ ให้เติมคืนก่อนโปะต่อ'], ['p1b_3', limit, 'ไม่รูดบัตรเพิ่มและไม่สร้างหนี้ใหม่'], log('p1b_4'));
-  else if (ph === '2') { t.push(['p2_1', `โอน ${same ? baht(r.toEm) : 'เงินเหลือ'} เข้าเงินสำรอง`, `เป้าเต็มจำนวน ${baht(fullTarget(p))}`], ['p2_2', limit, 'เงินที่เคยโปะหนี้ยังไม่ใช่เงินใช้'], log('p2_3')); if (owe) t.push(['p2_4', payText, 'หนี้ที่เหลือจ่ายตามงวด']); }
+  const ph = phaseOf(ym), m = planMonthOf(ym), r = rowsOf(ym)[Math.max(1, Math.min(m, MONTHS))], p = S.plan, t = [], same = r.phase === ph;
+  const pays = r.pays.filter(q => q.pay + q.pre > 1), pre = pays.filter(q => q.pre > 1), owe = pays.length > 0, sum = pays.reduce((a, q) => a + q.pay + q.pre, 0);
+  const preText = pays.length === 1 && pre.length ? `ในนี้โปะ ${baht(pre[0].pre)}` : 'ในนี้โปะ ' + pre.map(q => `${q.name} ${baht(q.pre)}`).join(', ');
+  const pay = (id, sub) => [id, (pre.length ? 'จ่ายค่างวดและโปะ' : 'จ่ายค่างวด') + (pays.length === 1 ? ' ' + pays[0].name : 'ครบทุกก้อน'), pre.length ? preText + ' แจ้งให้ตัดเงินต้น' : sub, sum, 'debt'];
+  const limit = (id, sub) => [id, 'ใช้จ่ายไม่เกินนี้', sub, p.spend, 'live'], em = (id, sub) => [id, 'โอนเข้าเงินสำรอง', sub, same ? r.toEm : 0, 'em'];
+  const log = id => [id, 'บันทึกยอดสิ้นเดือน', SN[ym] ? 'ใส่ยอดจริงแล้ว' : 'เทียบของจริงกับแผน', 0, 'log'];
+  if (ph === 'pre') t.push(['pre_1', 'บันทึกรายรับและรายจ่ายจริง', 'ดูว่าเหลือเงินต่อเดือนเท่าไร'], limit('pre_2', 'ไม่สร้างหนี้ใหม่เพิ่ม'), ['pre_3', 'เปิดบัญชีแยกสำหรับเงินสำรอง', 'เลือกบัญชีที่ถอนได้ทันที']);
+  else if (ph === '1A') t.push(em('p1a_1', `ทันทีที่เงินเดือนออก เป้า ${baht(p.starter)}`), pay('p1a_2', 'ตั้งตัดบัญชีไว้จะไม่พลาด'), limit('p1a_3', 'ไม่รูดบัตรเพิ่ม'), log('p1a_4'));
+  else if (ph === '1B') t.push(pay('p1b_1', 'ตั้งตัดบัญชีไว้จะไม่พลาด'), ['p1b_2', 'ไม่แตะเงินสำรอง', 'ถ้าจำเป็นต้องใช้ ให้เติมคืนก่อนโปะต่อ'], limit('p1b_3', 'ไม่รูดบัตรเพิ่ม'), log('p1b_4'));
+  else if (ph === '2') { t.push(em('p2_1', `เป้าเต็มจำนวน ${baht(fullTarget(p))}`), limit('p2_2', 'เงินที่เคยโปะหนี้ยังไม่ใช่เงินใช้'), log('p2_3')); if (owe) t.push(pay('p2_4', 'หนี้ที่เหลือจ่ายตามงวด')); }
   else {
     const k = ph === '3' ? 'p3_' : 'p4_', mo = +ym.slice(5);
-    t.push([k + 1, `ลงทุน ${same ? baht(r.save) : 'ตามแผน'}`, 'ตั้งคำสั่งซื้ออัตโนมัติ แล้วไม่ต้องดูตลาดทุกวัน']);
-    if (ph === '3') t.push(['p3_2', 'แบ่งซื้อ 70/20/10', 'ดูยอดซื้อในหน้าพอร์ต'], ['p3_3', limit, 'เงินเดือนขึ้นให้เพิ่มยอดลงทุนก่อน'], log('p3_4'));
+    t.push([k + 1, 'ลงทุน', 'ตั้งคำสั่งซื้ออัตโนมัติไว้', same ? r.save : 0, 'invest']);
+    if (ph === '3') t.push(['p3_2', 'แบ่งซื้อ 70/20/10', 'ดูยอดซื้อในหน้าพอร์ต'], limit('p3_3', 'เงินเดือนขึ้นให้เพิ่มยอดลงทุนก่อน'), log('p3_4'));
     else t.push(['p4_2', 'ทยอยเพิ่มตราสารหนี้และลดหุ้น', 'เตรียมใช้เงินหลังปีที่ 20'], log('p4_3'));
-    if (owe) t.push([k + 'owe', payText, 'หนี้ที่เหลือจ่ายตามงวด']);
+    if (owe) t.push(pay(k + 'owe', 'หนี้ที่เหลือจ่ายตามงวด'));
     if (r.stepped) t.push(['sea_step', `เพิ่มยอดลงทุนเป็น ${baht(r.save)}`, `ครบรอบปี เพิ่ม ${pct(p.stepUp)}`]);
     if (mo === 11) t.push(['sea_q4', 'วางแผนกองทุนลดหย่อนภาษี', 'ตรวจเงื่อนไขของปีนั้นก่อนซื้อ']);
     if (mo === 12) t.push(['sea_dec', 'ปรับสมดุลพอร์ตกลับสู่ 70/20/10', 'เริ่มจากเติมส่วนที่ขาดก่อนขาย']);
   }
-  return t.map(([id, title, sub]) => ({ id, title, sub }));
+  // เดือนรอยต่อระหว่างช่วง เงินก้อนเดียวอาจแบ่งไปหลายที่ ต้องบอกให้ครบ
+  if (ym >= nowYM() && ph !== 'pre' && same) {
+    const at = t.findIndex(q => q[4] === 'log');
+    if (r.save > 1 && !t.some(q => q[4] === 'invest')) t.splice(at, 0, ['ex_save', 'ลงทุนส่วนที่เหลือ', 'แบ่งตาม 70/20/10', r.save, 'invest']);
+    if (r.toEm > 1 && !t.some(q => q[4] === 'em')) t.splice(at, 0, ['ex_em', 'โอนเข้าเงินสำรอง', 'ส่วนที่เหลือของเดือนนี้', r.toEm, 'em']);
+  }
+  if (ym >= nowYM() && ph === '4') t.splice(1, 0, limit('ex_live', 'ใช้จ่ายตามแผนเดิม'));
+  return t.map(([id, title, sub, amt, cat]) => ({ id, title, sub, amt: amt || 0, cat, log: cat === 'log' }));
+}
+function logTick(ym, on) {                 // ใส่ยอดจริงแล้ว ถือว่างานบันทึกยอดของเดือนนั้นเสร็จ
+  const t = tasksOf(ym).find(q => q.log); if (!t) return;
+  const c = CK.monthlyChecks[ym] = CK.monthlyChecks[ym] || {}; if (on) c[t.id] = true; else delete c[t.id];
 }
 function monthStats(ym) {
   const c = CK.monthlyChecks[ym] || {}, cu = CK.customTasks[ym] || [], t = tasksOf(ym), done = t.filter(q => c[q.id]).length + cu.filter(q => q.checked).length, total = t.length + cu.length;
@@ -871,17 +979,12 @@ function renderCheckStats() {
   const s = monthStats(ckMonth), y = yearScore(ckYear), keys = new Set([...Object.keys(CK.monthlyChecks), ...Object.keys(CK.customTasks)]);
   const full = [...keys].filter(k => k >= CK.planStartMonth && monthStats(k).full).length;
   $('ck-stats').innerHTML = stat(ymText(ckMonth), s.pct + '%', `${s.done} จาก ${s.total} รายการ`) + stat('ทำครบแล้ว', full + ' เดือน', 'ตั้งแต่เริ่มแผน') + stat('เฉลี่ยปี ' + (ckYear + 543), y ? y.v + '%' : '-', y ? `จาก ${y.n} เดือนที่ผ่านมา` : 'ยังไม่มีเดือนให้นับ');
-  $('ck-bar').style.width = s.pct + '%';
 }
 function renderCheck() {
-  $('ck-start').value = CK.planStartMonth; $('ck-pick').value = ckMonth; renderCheckStats();
-  ['month', 'phase', 'year'].forEach(v => { $('cv-' + v).setAttribute('aria-pressed', v === ckView); $('ck-' + v).hidden = v !== ckView; });
-  if (ckView === 'month') {
-    const m = planMonthOf(ckMonth), c = CK.monthlyChecks[ckMonth] || {};
-    $('ck-title').textContent = PHASE_NAME[phaseOf(ckMonth)]; $('ck-sub').textContent = m < 1 ? `อีก ${1 - m} เดือนจะเริ่มแผน` : m > MONTHS ? 'ครบ 20 ปีแล้ว' : `${ymText(ckMonth)} เดือนที่ ${m} ปีที่ ${Math.ceil(m / 12)} ของแผน`;
-    const li = (attr, on, b, sub, x) => `<li><label class="check"><input type="checkbox" ${attr} ${on ? 'checked' : ''}><span><b>${esc(b)}</b>${sub ? `<br><span class="sub">${esc(sub)}</span>` : ''}</span></label>${x || ''}</li>`;
-    $('ck-list').innerHTML = tasksOf(ckMonth).map(t => li(`data-tick="${t.id}"`, c[t.id], t.title, t.sub)).join('') + (CK.customTasks[ckMonth] || []).map(t => li(`data-ctick="${esc(t.id)}"`, t.checked, t.title, '', `<button class="btn icon quiet" data-act="ckDel" data-v="${esc(t.id)}" aria-label="ลบ ${esc(t.title)}">${icon('del')}</button>`)).join('');
-  } else if (ckView === 'phase') {
+  setYM('ck-start', CK.planStartMonth); renderCheckStats();
+  ['phase', 'year'].forEach(v => { $('cv-' + v).setAttribute('aria-pressed', v === ckView); $('ck-' + v).hidden = v !== ckView; });
+  if (ckView === 'phase') {
+
     const cur = planMonthOf(nowYM()), pr = phaseRanges(); if (openPhase === null) openPhase = (pr.find(q => cur >= q.a && cur <= q.b) || pr[0]).n;
     $('ck-phase').innerHTML = pr.map(q => {
       let done = 0, total = 0, full = 0, chips = '';
@@ -902,10 +1005,10 @@ function milestones(y) {                   // แสดงเฉพาะภา�
   const rows = plan().mid.rows, ph = new Set(); let step = false, owe = false;
   for (let i = 1; i <= 12; i++) { const m = planMonthOf(y + '-' + String(i).padStart(2, '0')); if (m >= 1 && m <= MONTHS) { ph.add(rows[m].phase); step = step || rows[m].stepped; owe = owe || rows[m - 1].debt > 0; } }
   const inv = ph.has('3') || ph.has('4'), out = [];
-  if (owe) out.push(['ann_refi', 'เช็กรีไฟแนนซ์หรือรวมหนี้', 'ลองตัวเลขได้ในหน้าวางแผน ส่วนหนี้']);
+  if (owe) out.push(['ann_refi', 'เช็กรีไฟแนนซ์หรือรวมหนี้', 'ลองตัวเลขได้ในหน้าตัวเลขฉัน ส่วนหนี้']);
   if (step) out.push(['ann_stepup', `เพิ่มยอดลงทุนอัตโนมัติ ${pct(S.plan.stepUp)}`, 'ทำทันทีที่เงินเดือนขึ้น ก่อนค่าใช้จ่ายจะโตตาม']);
   if (inv) out.push(['ann_tax', 'วางแผนกองทุนลดหย่อนภาษี', 'ตรวจเงื่อนไขของปีนั้นก่อนซื้อ'], ['ann_rebal', 'ปรับสมดุลพอร์ตกลับสู่ 70/20/10', 'ใช้หน้าพอร์ตดูส่วนที่ขาด']);
-  out.push(['ann_ins', 'ทบทวนประกันสุขภาพและอุบัติเหตุ', 'ค่ารักษาก้อนใหญ่ล้มแผนได้มากกว่าตลาดตก'], ['ann_num', 'อัปเดตรายได้ ค่าใช้จ่าย และสมมติฐาน', 'ดูในหน้าวางแผน ส่วนตัวเลขของฉัน']);
+  out.push(['ann_ins', 'ทบทวนประกันสุขภาพและอุบัติเหตุ', 'ค่ารักษาก้อนใหญ่ล้มแผนได้มากกว่าตลาดตก'], ['ann_num', 'อัปเดตรายได้ ค่าใช้จ่าย และสมมติฐาน', 'ดูในหน้าตัวเลขฉัน ส่วนข้อมูลหลัก']);
   if (ph.has('4')) out.push(['ann_glide', 'ลดความเสี่ยงก่อนเริ่มใช้เงิน', 'ทยอยเพิ่มตราสารหนี้และลดหุ้น']);
   return out;
 }
@@ -925,7 +1028,7 @@ function fillCats(sel) { const l = CATS[$('cf-type').value].slice(); if (sel && 
 function endEdit() { cfEdit = null; $('cf-form-h').textContent = 'เพิ่มรายการ'; $('cf-go').textContent = 'เพิ่ม'; $('cf-cancel').hidden = true; $('cf-note').value = $('cf-amt').value = ''; }
 function renderCash() {
   const row = plan().mid.rows[Math.min(MONTHS, Math.max(1, planMonthOf(cfMonth)))], goal = S.plan.income - S.plan.spend - row.pays.reduce((a, q) => a + q.pay, 0);
-  const c = cashOf(cfMonth), tot = totalSaved(); $('cf-pick').value = cfMonth;
+  const c = cashOf(cfMonth), tot = totalSaved(); setYM('cf-pick', cfMonth);
   $('cf-stats').innerHTML = stat('รายรับ', bahtCash(c.inc)) + stat('รายจ่าย', bahtCash(c.exp)) + stat('เหลือ', `<span class="${c.net < 0 ? 'neg' : 'pos'}">${bahtCash(c.net)}</span>`);
   $('cf-say').textContent = (c.l.length ? (c.net >= goal ? `เหลือเกินเป้า ${baht(goal)} อยู่ ${baht(c.net - goal)}` : `ต่ำกว่าเป้า ${baht(goal)} อยู่ ${baht(goal - c.net)}`) + ' ' : '') + `ยอดออมสะสมทุกเดือน ${baht(tot)}`;
   $('cf-sample').hidden = !isOldSample(cfMonth); $('cf-count').textContent = c.l.length + ' รายการ';
@@ -939,14 +1042,14 @@ function renderCash() {
 // =====================================================================
 // 9. คำสั่งของปุ่มต่าง ๆ  (ปุ่มใช้ data-act="ชื่อคำสั่ง")
 // =====================================================================
-const RENDER = { plan: renderPlan, sim: renderCalc, port: renderPort, check: renderCheck, cash: renderCash };
-let tab = 'plan', raf = 0;
+const RENDER = { month: renderMonth, plan: renderPlan, sim: renderCalc, port: renderPort, check: renderCheck, cash: renderCash };
+let tab = 'month', raf = 0;
 const render = () => RENDER[tab]();
 const renderSoon = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
 function go(t) {
-  if (!RENDER[t]) t = 'plan'; tab = t;
+  if (!Object.hasOwn(RENDER, t)) t = 'month'; tab = t; $('mnav').hidden = t !== 'month'; $('brand').hidden = t === 'month';
   document.querySelectorAll('main>.tab').forEach(e => e.classList.toggle('on', e.id === 'tab-' + t));
-  document.querySelectorAll('.nav button').forEach(b => b.dataset.v === t ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelectorAll('.nav button').forEach(b => b.dataset.v === (t === 'check' ? 'month' : t) ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   try { history.replaceState(null, '', '#' + t); } catch (e) { /* เปิดจากไฟล์ */ }
   syncInputs(); render(); scrollTo(0, 0);
 }
@@ -968,7 +1071,7 @@ function readBackup(text) {                // คืน null ถ้าไม่�
 const cashReady = () => { const c = cashOf(cfMonth); if (!c.l.length) { toast('ยังไม่มีรายการในเดือนนี้'); return null; } return c; };
 
 const ACT = {
-  tab: v => go(v),
+  tab: v => { if (v === 'month') { ckMonth = nowYM(); ckYear = +ckMonth.slice(0, 4); } go(v); },
   zoom: v => { zoom = +v; render(); },
   calc: v => { calcView = v; if (tab !== 'sim') go('sim'); else { render(); scrollTo(0, 0); } },
   reset: () => change('คืนสมมติฐานเริ่มต้นแล้ว', () => { ['ret', 'glideRet', 'stepUp', 'infl', 'cashRate', 'fastRate', 'draw'].forEach(k => { S.plan[k] = DEFAULT_PLAN[k]; }); }),
@@ -977,13 +1080,14 @@ const ACT = {
   debtEdit: v => { const d = S.debts.find(q => q.id === v); $('db-form').reset(); debtEdit = v; debtType = d.type; for (const k of ['name', 'bal', 'rate', 'min', 'inst', 'total', 'paid', 'flat']) $('df-' + k).value = d[k] ?? ''; $('dd-h').textContent = 'แก้ไขหนี้'; debtPreview(); $('dlg-debt').showModal(); },
   debtType: v => { debtType = v; debtPreview(); },
   debtDel: v => change('ลบหนี้แล้ว', () => { S.mine = true; S.debts = S.debts.filter(d => d.id !== v); }),
-  snDelete: () => change('ลบยอดจริงแล้ว', () => { delete SN[snMonth]; }),
+  snap: v => { snMonth = v === 'prev' ? addYM(nowYM(), -1) : ckMonth > nowYM() ? nowYM() : ckMonth; $('sn-debts').dataset.sig = ''; renderSnap(); $('dlg-snap').showModal(); },
+  snDelete: () => { $('dlg-snap').close(); change('ลบยอดจริงแล้ว', () => { delete SN[snMonth]; logTick(snMonth, false); }); },
   portLump: () => { const t = totalSaved(); if (t <= 0) return toast('ยอดออมสะสมยังไม่เป็นบวก'); change('ใส่ยอดออมสะสมแล้ว', () => { S.port.lump = Math.round(t); }); },
   portDca: () => { const c = cashOf(nowYM()); if (c.net <= 0) return toast('เดือนนี้ยังไม่มีเงินเหลือ'); change('ใส่ยอดเหลือเดือนนี้แล้ว', () => { S.port.dca = Math.round(c.net); }); },
   ckView: v => { ckView = v; render(); },
   ckStep: v => { ckMonth = addYM(ckMonth, +v); ckYear = +ckMonth.slice(0, 4); render(); },
-  ckNow: () => { ckMonth = nowYM(); ckYear = +ckMonth.slice(0, 4); render(); },
-  ckGo: v => { ckMonth = v; ckYear = +v.slice(0, 4); ckView = 'month'; render(); scrollTo(0, 0); },
+  ckNow: () => ACT.tab('month'),
+  ckGo: v => { ckMonth = v; ckYear = +v.slice(0, 4); go('month'); },
   ckYear: v => { ckYear += +v; render(); },
   ckOpen: v => { openPhase = openPhase === +v ? 0 : +v; render(); },
   ckDel: v => change('ลบรายการแล้ว', () => { CK.customTasks[ckMonth] = CK.customTasks[ckMonth].filter(t => t.id !== v); }),
@@ -1020,6 +1124,8 @@ const ACT = {
 
 // ---------- รับเหตุการณ์จากหน้าจอ ----------
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](b.dataset.v); else if (e.target.tagName === 'DIALOG') e.target.close(); });
+document.addEventListener('click', e => { if (e.target.type === 'month') try { e.target.showPicker(); } catch (x) { /* เบราว์เซอร์เก่า: พิมพ์เอง */ } });
+if ($('ck-pick').type !== 'month') document.documentElement.classList.add('rawmonth');
 document.addEventListener('input', e => {
   const t = e.target, d = t.dataset, v = parseFloat(t.value);
   const k = d.f || d.r;
@@ -1031,6 +1137,7 @@ document.addEventListener('input', e => {
   } else if (d.port) S.port[d.port] = posNum(t.value);
   else if (d.hold) S.port.hold[+d.hold] = posNum(t.value);
   else if (t.id === 'rf-rate' || t.id === 'rf-fee') return renderSoon();
+  else if (t.closest('#sn-form')) return snLive();
   else if (t.closest('#db-form')) return debtPreview();
   else return;
   saveSoon(); renderSoon();
@@ -1042,7 +1149,7 @@ document.addEventListener('change', e => {
   if (d.tick || d.ctick) {
     if (d.tick) { const c = CK.monthlyChecks[ckMonth] = CK.monthlyChecks[ckMonth] || {}; if (t.checked) c[d.tick] = true; else delete c[d.tick]; }
     else CK.customTasks[ckMonth].find(q => q.id === d.ctick).checked = t.checked;
-    save(); renderCheckStats(); return;
+    save(); renderMonthHead(); return;
   }
   if (d.ytick) { const c = CK.annualChecks[ckYear] = CK.annualChecks[ckYear] || {}; if (t.checked) c[d.ytick] = true; else delete c[d.ytick]; save(); const ms = milestones(ckYear); $('cy-ratio').textContent = `${ms.filter(q => c[q[0]]).length}/${ms.length}`; return; }
   if (t.type === 'month') {
@@ -1050,7 +1157,7 @@ document.addEventListener('change', e => {
     if (t.id === 'ck-start') { openPhase = null; change('เริ่มแผน ' + ymText(ym), () => { CK.planStartMonth = ym; }); return; }
     if (t.id === 'ck-pick') { ckMonth = ym; ckYear = +ym.slice(0, 4); }
     if (t.id === 'cf-pick') { cfMonth = ym; endEdit(); }
-    if (t.id === 'sn-month') snMonth = ym;
+    if (t.id === 'sn-month') { snMonth = ym; return renderSnap(); }
     return render();
   }
   if (t.id === 'cf-type') return fillCats();
@@ -1066,12 +1173,9 @@ document.addEventListener('change', e => {
   }
 });
 $('sn-form').addEventListener('submit', e => {
-  e.preventDefault(); if (snMonth > nowYM()) return toast('บันทึกยอดของเดือนในอนาคตไม่ได้'); document.activeElement.blur();
-  change('บันทึกยอดจริงแล้ว', () => {
-    const debts = {}, m = planMonthOf(snMonth), row = plan().mid.rows[Math.max(0, Math.min(MONTHS, m))];
-    S.debts.forEach(d => { const el = document.querySelector(`[data-sd="${d.id}"]`); debts[d.id] = el ? posNum(el.value) : row.bals[d.id] || 0; });
-    SN[snMonth] = { debt: Object.values(debts).reduce((a, b) => a + b, 0), debts, cash: posNum($('sn-cash').value), invest: posNum($('sn-inv').value) };
-  });
+  e.preventDefault(); if (snMonth > nowYM()) { $('sn-live').hidden = false; $('sn-live').classList.remove('good'); $('sn-live').textContent = 'บันทึกยอดของเดือนในอนาคตไม่ได้'; return; } document.activeElement.blur();
+  $('dlg-snap').close(); const q = readSnap();
+  change('บันทึกยอดจริงแล้ว', () => { SN[snMonth] = q; logTick(snMonth, true); });
 });
 $('db-form').addEventListener('submit', e => { e.preventDefault(); const d = readDebt(), old = debtEdit; $('dlg-debt').close(); change(old ? 'แก้ไขหนี้แล้ว' : 'เพิ่มหนี้แล้ว', () => { const k = S.debts.findIndex(q => q.id === old); if (!old) S.debts = S.debts.filter(q => !isDemo(q)); S.mine = true; if (k >= 0) S.debts[k] = d; else S.debts.push(d); }); });
 $('ck-form').addEventListener('submit', e => { e.preventDefault(); const v = $('ck-new').value.trim(); if (!v) return; $('ck-new').value = ''; change('เพิ่มรายการแล้ว', () => { (CK.customTasks[ckMonth] = CK.customTasks[ckMonth] || []).push({ id: uid(), title: v, checked: false }); }); });
@@ -1088,7 +1192,6 @@ addEventListener('storage', () => { loadAll(); syncInputs(true); render(); });  
 loadAll();
 const fieldsInto = (id, list) => { $(id).innerHTML = list.map(fieldHTML).join(''); };
 fieldsInto('fl-money', ['income', 'spend']); fieldsInto('fl-safe', ['starter', 'fullMonths', 'want']); fieldsInto('fl-adv', ['ret', 'glideRet', 'stepUp', 'infl', 'cashRate', 'fastRate', 'draw']); fieldsInto('fl-sim', ['initial', 'monthly', 'years']); fieldsInto('fl-test', ['job', 'drop']);
-if (new Date().getDate() <= 10 && planMonthOf(addYM(nowYM(), -1)) >= 1 && !SN[addYM(nowYM(), -1)]) snMonth = addYM(nowYM(), -1);   // ต้นเดือน: ชวนใส่ยอดสิ้นเดือนก่อน
 fillCats(); syncInputs(true); go(location.hash.slice(1));
 
 // ---------- ใช้ออฟไลน์ และขอให้เบราว์เซอร์เก็บข้อมูลถาวร ----------
